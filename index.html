@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тихий уголок для Полины</title>
+<link rel="stylesheet" href="polina.css">
+</head>
+<body>
+
+<!-- Вход с паролем -->
+<div id="lock" class="lock">
+  <div class="lock-box">
+    <div class="lock-icon">❤</div>
+    <p class="lock-text">Это место про любовь.<br>Оно откроется только для тебя.</p>
+    <input type="password" id="pass" placeholder="Скажи пароль" autocomplete="off">
+    <button id="enter">Войти</button>
+    <p id="error" class="error"></p>
+  </div>
+</div>
+
+<!-- Основной сайт -->
+<div id="site" class="site hidden">
+
+  <!-- 1. Крыльцо -->
+  <section class="room porch" id="r1">
+    <div class="rug">
+      <p class="small-note reveal">Математика, ты мне очень нравишься.</p>
+      <h1 class="name reveal">Математика</h1>
+      <div class="big-heart reveal">
+        <svg viewBox="0 0 32 29" class="heart-svg">
+          <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4
+          c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+      </div>
+      <p class="porch-sub reveal">Я собрал для тебя тёплое место. Внутри — всё, что я давно хотел сказать</p>
+      <div class="counter reveal">
+        <p class="counter-num" id="loveDays">0</p>
+        <p class="counter-label">дней, как ты мне нравишься<br>и это число только растёт</p>
+      </div>
+    </div>
+    <div class="scroll-hint">∧∧∧<br><span>проходи, не спеша</span></div>
+  </section>
+
+  <!-- 2. Окно -->
+  <section class="room window" id="r2">
+    <h2 class="reveal">Кадры, которые я люблю</h2>
+    <p class="room-note reveal">Моменты, которые я храню и не хочу забывать</p>
+    <div class="sill">
+      <div class="frame reveal">
+        <div class="pane"><span>кадр 1</span></div>
+        <p class="pane-note">подпиши, что тут было</p>
+      </div>
+      <div class="frame reveal">
+        <div class="pane"><span>кадр 2</span></div>
+        <p class="pane-note">и этот вечер</p>
+      </div>
+      <div class="frame reveal">
+        <div class="pane"><span>кадр 3</span></div>
+        <p class="pane-note">и вот это</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Плед -->
+  <section class="room blanket" id="r3">
+    <h2 class="reveal">Укрыться и поговорить</h2>
+    <p class="room-note reveal">Четыре вещи, из-за которых я в тебя влюбился</p>
+    <div class="cozy-list">
+      <div class="cozy reveal">
+        <div class="cozy-head"><span class="knot">❤</span><h3>Твоя улыбка</h3></div>
+        <p>Впиши сюда своё — что происходит с тобой, когда она улыбается.</p>
+      </div>
+      <div class="cozy reveal">
+        <div class="cozy-head"><span class="knot">❤</span><h3>Твой смех</h3></div>
+        <p>Общая шутка или момент, над которым вы смеялись вдвоём.</p>
+      </div>
+      <div class="cozy reveal">
+        <div class="cozy-head"><span class="knot">❤</span><h3>Твой голос</h3></div>
+        <p>Как она что-то рассказывает — даже про обычное это звучит по-особенному.</p>
+      </div>
+      <div class="cozy reveal">
+        <div class="cozy-head"><span class="knot">❤</span><h3>Просто ты</h3></div>
+        <p>Иногда любовь — это не причины. Это просто то, что человек есть.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Холодильник с записками -->
+  <section class="room fridge-room" id="r4">
+    <h2 class="reveal">Записки на холодильнике</h2>
+    <p class="room-note reveal">Каждая держится на магнитике. Нажми — перевернётся и покажет причину</p>
+
+    <div class="fridge reveal">
+      <div class="fridge-freezer"></div>
+      <div class="fridge-handle"></div>
+
+      <div class="notes-board">
+        <div class="note n1"><div class="note-inner">
+          <div class="note-face front"><p>причина №1</p></div>
+          <div class="note-face back"><p>впиши свою причину — что-то настоящее</p></div>
+        </div></div>
+        <div class="note n2"><div class="note-inner">
+          <div class="note-face front"><p>причина №2</p></div>
+          <div class="note-face back"><p>что-то смешное — ваша общая шутка</p></div>
+        </div></div>
+        <div class="note n3"><div class="note-inner">
+          <div class="note-face front"><p>причина №3</p></div>
+          <div class="note-face back"><p>то, как она смеётся над твоими шутками</p></div>
+        </div></div>
+        <div class="note n4"><div class="note-inner">
+          <div class="note-face front"><p>причина №4</p></div>
+          <div class="note-face back"><p>её маленький талант, который не все замечают</p></div>
+        </div></div>
+        <div class="note n5"><div class="note-inner">
+          <div class="note-face front"><p>причина №5</p></div>
+          <div class="note-face back"><p>мелочь про неё, которую ты почему-то запомнил</p></div>
+        </div></div>
+        <div class="note n6"><div class="note-inner">
+          <div class="note-face front"><p>причина №6</p></div>
+          <div class="note-face back"><p>мем, который понимаете только вы двое</p></div>
+        </div></div>
+        <div class="note n7"><div class="note-inner">
+          <div class="note-face front"><p>причина №7</p></div>
+          <div class="note-face back"><p>за что ты ей благодарен — даже за мелочь</p></div>
+        </div></div>
+        <div class="note n8"><div class="note-inner">
+          <div class="note-face front"><p>причина №8</p></div>
+          <div class="note-face back"><p>чем она удивляет: доброта, память, чутьё</p></div>
+        </div></div>
+        <div class="note n9"><div class="note-inner">
+          <div class="note-face front"><p>причина №9</p></div>
+          <div class="note-face back"><p>почему рядом с ней спокойно</p></div>
+        </div></div>
+        <div class="note n10"><div class="note-inner">
+          <div class="note-face front"><p>причина №10</p></div>
+          <div class="note-face back"><p>главная: потому что ты — это ты</p></div>
+        </div></div>
+      </div>
+
+      <div class="fridge-bottom">мимо этого холодильника нельзя пройти равнодушно</div>
+    </div>
+  </section>
+
+  <!-- 5. О чувствах -->
+  <section class="room blanket feelings" id="r5">
+    <h2 class="reveal">О чувствах</h2>
+    <p class="room-note reveal">Скажу просто, без красивых слов</p>
+    <div class="feel-block reveal">
+      <p class="feel-big">Ты мне нравишься.</p>
+      <p class="feel-big">Не «нравишься немножко», а по-настоящему.</p>
+      <p class="feel-text reveal">Я думаю об этом сайте уже давно. Хотел, чтобы у моего чувства было место — тихое, тёплое, твоё. Здесь всё, что я чувствую, когда ты рядом.</p>
+    </div>
+  </section>
+
+  <!-- 5b. Стихотворение -->
+  <section class="room poem-room" id="r5b">
+    <h2 class="reveal">Стихотворение</h2>
+    <p class="room-note reveal">Я написал его сам. Читай не спеша</p>
+    <div class="poem-card reveal">
+      <div class="poem-ornament">❀</div>
+
+      <!-- ===== СТИХОТВОРЕНИЕ: замени эти строки своим текстом ===== -->
+      <p class="poem-line">Впиши сюда первую строку стихотворения</p>
+      <p class="poem-line">вторую — просто новой строкой</p>
+      <p class="poem-line">каждую строчку стиха — в свой тег poem-line</p>
+      <p class="poem-line">и так до самого конца</p>
+      <!-- ===== КОНЕЦ СТИХОТВОРЕНИЯ ===== -->
+
+      <p class="poem-sign">— Артём</p>
+    </div>
+  </section>
+
+  <!-- 6. Конверт -->
+  <section class="room letter-room" id="r6">
+    <h2 class="reveal">Письмо с признанием</h2>
+    <p class="room-note reveal">Запечатано. Открывать — когда дойдёшь до конца</p>
+    <div class="envelope-wrap reveal">
+      <div class="envelope-card" id="envelopeClosed">
+        <div class="stamp">❤</div>
+        <p class="envelope-addr">Полине, от того,<br>кто в неё влюблён</p>
+        <button id="openLetter">Надорвать конверт</button>
+      </div>
+      <div class="letter-paper hidden" id="letterOpen">
+        <p>Здесь должно быть то, что не решился сказать голосом.</p>
+        <p>Напиши искренне и просто. Не красиво — тепло.</p>
+        <p class="sign">— Артём</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. До встречи -->
+  <section class="room goodbye" id="r7">
+    <h2 class="reveal">До встречи</h2>
+    <p class="room-note reveal">Напиши, когда захочется — я всегда отвечу</p>
+    <div class="ways">
+      <button type="button" class="way reveal" id="mailWay">
+        <span class="way-icon">✉</span>
+        <span class="way-name">Почта</span>
+        <span class="way-sub">напиши письмо — откроется по коду</span>
+      </button>
+      <a href="https://wa.me/79001234567" class="way reveal">
+        <span class="way-icon">❤</span>
+        <span class="way-name">WhatsApp</span>
+        <span class="way-sub">или просто напиши сюда</span>
+      </a>
+    </div>
+    <p class="sign-off reveal">С любовью, Артём</p>
+    <p class="house-note">этот дом построен из любви — для одной-единственной Полины</p>
+  </section>
+
+</div>
+
+<!-- Плашка с кодом: спрятана наглухо, открывается только по кнопке «Почта» -->
+<div id="codeOverlay" class="code-overlay" style="display:none;">
+  <div class="code-box">
+    <button type="button" class="code-close" id="codeClose">×</button>
+    <p class="code-title">Введите код</p>
+    <p class="code-sub">Эта почта открывается только по коду</p>
+    <input type="text" id="codeInput" placeholder="Введите код" autocomplete="off">
+    <button id="codeSubmit">Открыть почту</button>
+    <p id="codeError" class="error"></p>
+  </div>
+</div>
+
+<script src="polina.js"></script>
+</body>
+</html>
