@@ -1,19 +1,11 @@
 // ===== ПАРОЛЬ =====
-const PASSWORD = 'polinalove';
+const PASSWORD = 'математика2026';
 
 // ===== КОД ОТ ПОЧТЫ =====
 const SECRET_CODE = 'симметрия2037';
 
 // ===== КУДА ПЕРЕКИДЫВАТЬ ПОСЛЕ КОДА (сайт симметрии в той же папке) =====
-// ===== КУДА ПЕРЕКИДЫВАТЬ ПОСЛЕ КОДА (сайт симметрии в той же папке) =====
-const SYMMETRY_URL = 'simmetrya.html';
-
-
-// ===== ДЕНЬ, КОГДА ВСЁ НАЧАЛОСЬ =====
-// Порядок: ГОД, МЕСЯЦ-1, ДЕНЬ. Внимание: месяцы считаются с нуля!
-// 0 = январь, 1 = февраль, ... 9 = октябрь.
-// Пример ниже — 1 октября 2025 года. Поменяй на свою дату.
-const LOVE_START = new Date(2020, 8, 1);
+const SYMMETRY_URL = 'symmetriya.html';
 
 const lock = document.getElementById('lock');
 const input = document.getElementById('pass');
@@ -71,40 +63,6 @@ function checkCode() {
 codeSubmit.addEventListener('click', checkCode);
 codeInput.addEventListener('keydown', e => { if (e.key === 'Enter') checkCode(); });
 
-// ===== Счётчик дней: рабочий =====
-function запуститьСчётчик() {
-  const счётчикДней = document.getElementById('loveDays');
-  const счётчикПи = document.getElementById('piDigits');
-
-  // Вариант 1: счётчик дней любви
-  if (счётчикДней) {
-    // Разница в миллисекундах → в днях, с округлением вниз
-    const дней = Math.floor((Date.now() - LOVE_START.getTime()) / 86400000);
-
-    // Если дата ещё не наступила — покажем 1, чтобы не пугать нулём
-    const итог = Math.max(1, дней);
-
-    let текущий = 0;
-    const шаг = Math.max(1, Math.ceil(итог / 40));
-    const таймер = setInterval(() => {
-      текущий = Math.min(итог, текущий + шаг);
-      счётчикДней.textContent = текущий;
-      if (текущий >= итог) clearInterval(таймер);
-    }, 40);
-  }
-
-  // Вариант 2 (запасной, из математической версии): анимация знаков π
-  if (счётчикПи) {
-    const ПИ_ТЕКСТ = '3,141592653589793';
-    let знаков = 1;
-    const таймер = setInterval(() => {
-      знаков++;
-      счётчикПи.textContent = ПИ_ТЕКСТ.slice(0, знаков);
-      if (знаков >= ПИ_ТЕКСТ.length) clearInterval(таймер);
-    }, 200);
-  }
-}
-
 // ===== Всё, что включается после входа =====
 function startSite() {
 
@@ -116,15 +74,24 @@ function startSite() {
   }, { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // Счётчик — запускаем сразу после входа
-  запуститьСчётчик();
+  // Анимация знаков числа π
+  const счётчикПи = document.getElementById('piDigits');
+  if (счётчикПи) {
+    const ПИ_ТЕКСТ = '3,141592653589793';
+    let знаков = 1;
+    const таймер = setInterval(() => {
+      знаков++;
+      счётчикПи.textContent = ПИ_ТЕКСТ.slice(0, знаков);
+      if (знаков >= ПИ_ТЕКСТ.length) clearInterval(таймер);
+    }, 200);
+  }
 
-  // Маленькие сердечки, летящие вверх
+  // Искры, летящие вверх
   function burst(x, count) {
     for (let i = 0; i < count; i++) {
       const h = document.createElement('div');
       h.className = 'float-heart';
-      h.textContent = '❤';
+      h.textContent = '✦';
       h.style.left = (x + Math.random() * 160 - 80) + 'px';
       h.style.animationDuration = (3 + Math.random() * 3) + 's';
       h.style.fontSize = (10 + Math.random() * 14) + 'px';
@@ -134,13 +101,13 @@ function startSite() {
   }
   setInterval(() => burst(Math.random() * window.innerWidth, 1), 800);
 
-  // Клик по большому сердцу — залп признаний
-  const heart = document.querySelector('.big-heart');
-  heart.addEventListener('click', () => {
-    burst(heart.getBoundingClientRect().left, 22);
+  // Клик по большому π — залп искр
+  const symbol = document.querySelector('.big-heart');
+  symbol.addEventListener('click', () => {
+    burst(symbol.getBoundingClientRect().left, 22);
   });
 
-  // Записки: клик — переворот
+  // Шпаргалки: клик — переворот
   document.querySelectorAll('.note').forEach(n => {
     n.addEventListener('click', () => {
       n.classList.toggle('flipped');
@@ -150,7 +117,7 @@ function startSite() {
     });
   });
 
-  // Открытие письма
+  // Открытие исследовательской работы
   document.getElementById('openLetter').addEventListener('click', () => {
     document.getElementById('envelopeClosed').classList.add('hidden');
     const paper = document.getElementById('letterOpen');
@@ -162,16 +129,13 @@ function startSite() {
 
 // ===== Защита: запрет правой кнопки мыши, F12 и горячих клавиш DevTools =====
 
-// Запрет контекстного меню (правая кнопка мыши)
 document.addEventListener('contextmenu', событие => {
   событие.preventDefault();
   return false;
 });
 
-// Запрет F12 и горячих клавиш разработчика
 document.addEventListener('keydown', событие => {
 
-  // F12
   if (событие.key === 'F12') {
     событие.preventDefault();
     return false;
@@ -185,7 +149,7 @@ document.addEventListener('keydown', событие => {
     return false;
   }
 
-  // Ctrl+U — просмотр исходного кода страницы
+  // Ctrl+U — просмотр исходного кода
   if (событие.ctrlKey && (событие.key === 'u' || событие.key === 'U' || событие.code === 'KeyU')) {
     событие.preventDefault();
     return false;
